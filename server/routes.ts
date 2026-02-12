@@ -17,7 +17,7 @@ export async function registerRoutes(
       const emailSent = await sendContactEmail({
         name: input.name,
         email: input.email,
-        company: input.company,
+        company: input.company ?? undefined,
         message: input.message,
       });
 
