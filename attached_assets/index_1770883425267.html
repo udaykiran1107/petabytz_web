@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetaBytz Technologies - IT Cloud Excellence & Digital Transformation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #fafbfc;
+    color: #1e293b;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* HEADER */
+header {
+    background: #ffffff;
+    backdrop-filter: blur(20px);
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #e2e8f0;
+}
+header img {
+    height: 45px;
+    transition: transform 0.3s ease;
+}
+header img:hover {
+    transform: scale(1.05);
+}
+nav {
+    display: flex;
+    gap: 4px;
+}
+nav a {
+    margin: 0 4px;
+    text-decoration: none;
+    color: #334155 !important;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+nav a:hover {
+    color: #0f172a !important;
+    background: rgba(248, 250, 252, 0.8);
+}
+
+/* HERO */
+.hero {
+    background:linear-gradient(135deg,#070d1a,#0e1a2b);
+    color:white;
+    padding:70px 20px;
+    text-align:center;
+    border-radius:15px;
+    margin:30px 60px;
+}
+.hero h1 {margin:0;font-size:40px;}
+.hero p {margin-top:10px;opacity:0.8;}
+
+/* PETABYTZ SECTION */
+.petabytz-section {
+    background: #fafbfc;
+    padding: 80px 60px;
+    margin: 0;
+    position: relative;
+}
+
+.petabytz-content {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 60px;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.petabytz-text {
+    flex: 1;
+    z-index: 3;
+}
+
+.petabytz-text h2 {
+    font-size: 48px;
+    margin-bottom: 24px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.petabytz-text p {
+    color: #64748b;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0 0 24px 0;
+    font-weight: 400;
+}
+
+.petabytz-btn {
+    display: block;
+    background: #3b82f6;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    text-transform: none;
+    letter-spacing: 0;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.petabytz-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.petabytz-image {
+    flex: 1;
+    text-align: center;
+    position: relative;
+}
+
+.petabytz-image-container {
+    position: relative;
+    display: inline-block;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.petabytz-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.petabytz-image-container:hover {
+    transform: translateY(-4px);
+}
+
+.petabytz-image-container:hover img {
+    transform: scale(1.02);
+}
+
+/* Responsive design for PetaBytz section */
+@media (max-width: 768px) {
+    .petabytz-section {
+        padding: 60px 30px;
+    }
+    
+    .petabytz-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 30px;
+        gap: 40px;
+    }
+    
+    .petabytz-text h2 {
+        font-size: 36px;
+    }
+    
+    .petabytz-text p {
+        font-size: 16px;
+    }
+}
+
+/* SECTION TITLE */
+.section-title {
+    text-align: center;
+    margin: 80px 0 60px;
+    padding: 0 20px;
+}
+
+.section-title p {
+    color: #f97316 !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.section-title h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.section-title span {
+    background: #f97316;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* SERVICES SECTION */
+.services-wrapper {
+    background: #fafbfc;
+    padding: 0 60px 80px;
+    position: relative;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: #ffffff;
+    padding: 32px 24px;
+    border-radius: 12px;
+    text-align: left;
+    position: relative;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.service-card:hover::before {
+    left: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.15);
+    border-color: #3b82f6;
+}
+
+.service-card:active {
+    transform: translateY(-4px) scale(0.98);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.2);
+}
+
+.service-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0f172a;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.service-card:hover h3 {
+    color: #3b82f6;
+}
+
+.service-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #64748b;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+.service-card:hover p {
+    color: #475569;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .services-wrapper {
+        padding: 0 30px 60px;
+    }
+    
+    .services {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .service-card {
+        padding: 24px 20px;
+    }
+}
+
+
+/* PARTNERS SECTION */
+.partners-section {
+    background: #1e293b;
+    padding: 80px 60px;
+    border-radius: 0;
+    margin: 0;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.partners-section h2 {
+    margin-bottom: 48px;
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+}
+
+.partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.partner-card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    border: 1px solid #e2e8f0;
+}
+
+.partner-card img {
+    max-width: 120px;
+    max-height: 60px;
+    object-fit: contain;
+    transition: all 0.2s ease;
+}
+
+.partner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* FOOTER */
+footer {
+    background: #0f172a;
+    color: white;
+    padding: 60px 60px 30px;
+    margin-top: 0;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-section h3 {
+    color: #f97316;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.footer-section p,
+.footer-section li {
+    opacity: 0.8;
+    line-height: 1.6;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section a {
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.footer-section a:hover {
+    color: #f97316;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 30px;
+    text-align: center;
+    opacity: 0.7;
+    font-size: 14px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.social-links a {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 8px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    font-size: 16px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-links a:hover {
+    background: #f97316;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <img src="https://petabytz.com/images/logo/logo.png" alt="Petabytz Logo">
+    <nav>
+        <a href="https://petabytz.com" target="_blank">Home</a>
+        <a href="https://petabytz.com" target="_blank">Services</a>
+        <a href="https://petabytz.com" target="_blank">Knowledge Hub</a>
+        <a href="https://petabytz.com" target="_blank">Company</a>
+        <a href="https://petabytz.com" target="_blank">Contact Us</a>
+    </nav>
+</header>
+
+<!-- PETABYTZ TECHNOLOGIES SECTION -->
+<div class="petabytz-section">
+    <div class="petabytz-content">
+        <div class="petabytz-text">
+            <h2>PetaBytz Technologies</h2>
+            <p>Elevate your business with PetaBytz Technologies, a leader in IT Cloud excellence and catalyst for digital transformation. Discover innovative solutions that reshape industries and drive growth.</p>
+            <a href="https://petabytz.com" target="_blank" class="petabytz-btn">
+                Visit Our Website
+            </a>
+        </div>
+        <div class="petabytz-image">
+            <div class="petabytz-image-container">
+                <img src="https://petabytz.com/images/services/about.png" alt="PetaBytz Technologies">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="section-title">
+    <p style="color: #062567;">Our Services</p>
+    <h2>Our Mission Is To Make Your <span>Business</span> Better Through Technology</h2>
+</div>
+
+<div class="services-wrapper">
+    <div class="services">
+        <div class="service-card">
+            <h3>AI Solutions</h3>
+            <p>Gen AI, Machine Learning, NLP, Deep Learning and enterprise AI automation.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Cloud Transformation</h3>
+            <p>Migration, optimization, modernization, and disaster recovery solutions.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Digital Transformation</h3>
+            <p>Microsoft 365, SAP, DevOps, Kubernetes and data analytics platforms.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>ITSM Managed Services</h3>
+            <p>L1/L2 support, deskside services, and asset & problem management.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Managed Services</h3>
+            <p>Cloud, applications, NOC, SOC monitoring and remote workforce services.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Business Consulting</h3>
+            <p>VAPT, IT advisory, digital roadmap planning and strategy consulting.</p>
+        </div>
+    </div>
+</div>
+
+
+<div class="partners-section">
+    <h2>Our Trusted Partners</h2>
+
+    <div class="partners-grid">
+        <div class="partner-card">
+            <img src="https://velixa.ai/lovable-uploads/baf6b4bc-4bf1-4760-ac39-7c29a9335663.png" alt="IBM">
+        </div>
+
+        <div class="partner-card">
+            <img src="https://velixa.ai/lovable-uploads/9a0a9ee1-5624-47e3-ba9e-8ddabd79424c.png" alt="Microsoft Azure">
+        </div>
+
+        <div class="partner-card">
+            <img src="https://velixa.ai/lovable-uploads/0dd40fc2-cb59-4ad3-8694-3f02c5cf5321.png" alt="Cloudera">
+        </div>
+
+        <div class="partner-card">
+            <img src="https://velixa.ai/lovable-uploads/e2a8de10-686b-47f1-bce6-58cc12f96cd7.png" alt="Redington">
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>PetaBytz Technologies</h3>
+            <p>Elevating businesses through innovative IT solutions and digital transformation. Your trusted partner for cloud excellence and technology advancement.</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/company/petabytz-technologies" target="_blank" title="LinkedIn">📧</a>
+                <a href="https://twitter.com/petabytz" target="_blank" title="Twitter">🐦</a>
+                <a href="https://facebook.com/petabytz" target="_blank" title="Facebook">📘</a>
+                <a href="https://instagram.com/petabytz" target="_blank" title="Instagram">📷</a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="https://petabytz.com" target="_blank">AI Solutions</a></li>
+                <li><a href="https://petabytz.com" target="_blank">Cloud Transformation</a></li>
+                <li><a href="https://petabytz.com" target="_blank">Digital Transformation</a></li>
+                <li><a href="https://petabytz.com" target="_blank">ITSM Managed Services</a></li>
+                <li><a href="https://petabytz.com" target="_blank">Business Consulting</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Company</h3>
+            <ul>
+                <li><a href="https://petabytz.com" target="_blank">About Us</a></li>
+                <li><a href="https://petabytz.com" target="_blank">Our Team</a></li>
+                <li><a href="https://petabytz.com" target="_blank">Careers</a></li>
+                <li><a href="https://petabytz.com" target="_blank">News & Updates</a></li>
+                <li><a href="https://petabytz.com" target="_blank">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p>📧 <a href="mailto:info@petabytz.com" style="color: #cbd5e1;">info@petabytz.com</a></p>
+            <p>📞 +1 (551) 333-9484</p>
+            <p>📍 6 Kilmer Rd Suite B-1 Edison, NJ 08817, USA</p>
+            <p>🌐 <a href="https://petabytz.com" target="_blank" style="color: #cbd5e1;">www.petabytz.com</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 PetaBytz Technologies. All rights reserved. | <a href="https://petabytz.com/privacy" target="_blank" style="color: #cbd5e1;">Privacy Policy</a> | <a href="https://petabytz.com/terms" target="_blank" style="color: #cbd5e1;">Terms of Service</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
