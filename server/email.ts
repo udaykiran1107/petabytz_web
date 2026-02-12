@@ -19,21 +19,23 @@ export interface ContactEmailData {
 
 // Create transporter - will use environment variables or defaults
 const createTransporter = () => {
-  // For development, use a test account or console logging
-  if (process.env.NODE_ENV === 'development' && !process.env.SMTP_HOST) {
-    console.log('📧 Email service running in development mode (console only)');
-    return null;
+  // If SMTP credentials are provided, always use them (even in development)
+  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
+    console.log('📧 Email service configured with SMTP');
+    return nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: parseInt(process.env.SMTP_PORT || '587'),
+      secure: process.env.SMTP_SECURE === 'true',
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS,
+      },
+    });
   }
 
-  return nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-    port: parseInt(process.env.SMTP_PORT || '587'),
-    secure: process.env.SMTP_SECURE === 'true',
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
+  // For development without SMTP, use console logging
+  console.log('📧 Email service running in development mode (console only)');
+  return null;
 };
 
 export async function sendContactEmail(data: ContactEmailData): Promise<boolean> {

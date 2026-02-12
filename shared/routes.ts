@@ -18,8 +18,15 @@ export const api = {
       path: '/api/contact' as const,
       input: insertContactSchema,
       responses: {
-        201: z.custom<typeof contactSubmissions.$inferSelect>(),
+        201: z.object({
+          success: z.boolean(),
+          message: z.string(),
+        }),
         400: errorSchemas.validation,
+        500: z.object({
+          success: z.boolean(),
+          message: z.string(),
+        }),
       },
     },
   },
