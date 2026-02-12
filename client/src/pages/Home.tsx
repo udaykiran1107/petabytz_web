@@ -18,7 +18,7 @@ export default function Home() {
       <Header />
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#070d1a]">
+      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-[#070d1a] pt-20">
         {/* Abstract Background Elements */}
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/30 via-[#070d1a] to-[#070d1a]" />
@@ -60,10 +60,19 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 justify-center pt-4"
             >
-              <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-blue-500/25">
+              <Button 
+                size="lg" 
+                className="h-14 px-8 text-lg rounded-full bg-primary hover:bg-primary/90 shadow-lg shadow-blue-500/25"
+                onClick={() => window.location.href = 'https://petabytz.com'}
+              >
                 Explore Services
               </Button>
-              <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white">
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="h-14 px-8 text-lg rounded-full border-gray-700 text-gray-300 hover:bg-white/5 hover:text-white"
+                onClick={() => window.location.href = 'https://petabytz.com/contact-us'}
+              >
                 Contact Us
               </Button>
             </motion.div>
@@ -96,7 +105,13 @@ export default function Home() {
                 expertise and technical know-how to every project.
               </p>
               <div className="pt-4">
-                <Button variant="outline" className="rounded-full">Read More About Us</Button>
+                <Button 
+                  variant="outline" 
+                  className="rounded-full"
+                  onClick={() => window.location.href = 'https://petabytz.com/company'}
+                >
+                  Read More About Us
+                </Button>
               </div>
             </motion.div>
 
@@ -137,32 +152,32 @@ export default function Home() {
               delay={0}
             />
             <ServiceCard 
-              title="Cloud Transformation" 
-              description="Seamless migration, optimization, modernization, and disaster recovery solutions for your infrastructure."
-              icon={<Cloud className="w-6 h-6" />}
+              title="ITSM Services" 
+              description="Comprehensive IT Service Management solutions to streamline your operations and enhance service delivery."
+              icon={<Code2 className="w-6 h-6" />}
               delay={0.1}
             />
             <ServiceCard 
-              title="Data Analytics" 
-              description="Transform raw data into actionable insights with our advanced analytics and visualization tools."
-              icon={<BarChart3 className="w-6 h-6" />}
+              title="Cloud Transformation" 
+              description="Seamless migration, optimization, modernization, and disaster recovery solutions for your infrastructure."
+              icon={<Cloud className="w-6 h-6" />}
               delay={0.2}
             />
             <ServiceCard 
-              title="Cybersecurity" 
-              description="Protect your digital assets with comprehensive security assessments and threat mitigation."
-              icon={<ShieldCheck className="w-6 h-6" />}
+              title="Digital Transformation" 
+              description="Transform your business with cutting-edge digital solutions that drive innovation and growth."
+              icon={<BarChart3 className="w-6 h-6" />}
               delay={0.3}
             />
             <ServiceCard 
-              title="DevOps & Automation" 
-              description="Streamline development pipelines and operational workflows for faster time-to-market."
-              icon={<Code2 className="w-6 h-6" />}
+              title="Managed Services" 
+              description="End-to-end managed IT services to optimize your infrastructure and reduce operational complexity."
+              icon={<ShieldCheck className="w-6 h-6" />}
               delay={0.4}
             />
             <ServiceCard 
-              title="IoT Solutions" 
-              description="Connect devices and systems to create smart environments and operational efficiency."
+              title="Business Consulting" 
+              description="Strategic consulting services to help you make informed decisions and achieve business excellence."
               icon={<Network className="w-6 h-6" />}
               delay={0.5}
             />
@@ -195,12 +210,14 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2 space-y-6">
-              <div className="flex items-center gap-2 font-display font-bold text-2xl tracking-tighter">
-                <img 
-                  src="/static/footer-logo.png" 
-                  alt="PetaBytz Logo" 
-                  className="h-10 w-auto"
-                />
+              <div className="flex items-center gap-2">
+                <div className="bg-white rounded-lg px-4 py-3 inline-block">
+                  <img 
+                    src="https://petabytz.com/images/logo/logo.png" 
+                    alt="PetaBytz Logo" 
+                    className="h-10 w-auto"
+                  />
+                </div>
               </div>
               <p className="text-gray-400 max-w-sm leading-relaxed">
                 Empowering businesses through innovative technology solutions. 
@@ -211,20 +228,22 @@ export default function Home() {
             <div className="space-y-6">
               <h3 className="font-bold text-lg">Quick Links</h3>
               <ul className="space-y-4 text-gray-400">
-                <li><a href="#" className="hover:text-primary transition-colors">Home</a></li>
-                <li><a href="#services" className="hover:text-primary transition-colors">Services</a></li>
-                <li><a href="#about" className="hover:text-primary transition-colors">About Us</a></li>
-                <li><a href="#contact" className="hover:text-primary transition-colors">Contact</a></li>
+                <li><a href="https://petabytz.com/" className="hover:text-primary transition-colors">Home</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">Services</a></li>
+                <li><a href="https://petabytz.com/company" className="hover:text-primary transition-colors">About Us</a></li>
+                <li><a href="https://petabytz.com/contact-us" className="hover:text-primary transition-colors">Contact</a></li>
               </ul>
             </div>
 
             <div className="space-y-6">
               <h3 className="font-bold text-lg">Services</h3>
               <ul className="space-y-4 text-gray-400">
-                <li><a href="#" className="hover:text-primary transition-colors">AI & ML</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Cloud Services</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Data Analytics</a></li>
-                <li><a href="#" className="hover:text-primary transition-colors">Cybersecurity</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">AI Solutions</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">ITSM Services</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">Cloud Transformation</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">Digital Transformation</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">Managed Services</a></li>
+                <li><a href="https://petabytz.com" className="hover:text-primary transition-colors">Business Consulting</a></li>
               </ul>
             </div>
           </div>
@@ -232,8 +251,8 @@ export default function Home() {
           <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
             <p>&copy; {new Date().getFullYear()} PetaBytz Technologies. All rights reserved.</p>
             <div className="flex gap-8">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+              <a href="https://petabytz.com/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
+              <a href="https://petabytz.com/terms-of-service" className="hover:text-white transition-colors">Terms of Service</a>
             </div>
           </div>
         </div>

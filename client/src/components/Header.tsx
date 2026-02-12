@@ -18,11 +18,11 @@ export function Header() {
   }, []);
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Services", href: "/#services" },
-    { label: "Knowledge Hub", href: "/#knowledge" },
-    { label: "Company", href: "/#about" },
-    { label: "Contact Us", href: "/#contact" },
+    { label: "Home", href: "https://petabytz.com/" },
+    { label: "Services", href: "https://petabytz.com" },
+    { label: "Knowledge Hub", href: "https://petabytz.com/knowledge-hub" },
+    { label: "Company", href: "https://petabytz.com/company" },
+    { label: "Contact Us", href: "https://petabytz.com/contact-us" },
   ];
 
   const NavLink = ({ href, children, mobile = false }: { href: string; children: React.ReactNode; mobile?: boolean }) => (
@@ -41,22 +41,24 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-[100] transition-all duration-300",
         isScrolled ? "glass h-16 shadow-sm" : "bg-transparent h-20"
       )}
     >
       <div className="container mx-auto px-4 h-full flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 font-display font-bold text-2xl tracking-tighter text-foreground">
-          <img 
-            src="https://petabytz.com/images/logo/logo.png" 
-            alt="PetaBytz Logo" 
-            className="h-8 w-auto object-contain"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-              e.currentTarget.parentElement!.innerText = 'PetaBytz';
-            }}
-          />
+          <div className="bg-white rounded-lg px-3 py-2 shadow-sm">
+            <img 
+              src="https://petabytz.com/images/logo/logo.png" 
+              alt="PetaBytz Logo" 
+              className="h-8 w-auto object-contain cursor-pointer"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.href = 'https://petabytz.com/';
+              }}
+            />
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
@@ -66,7 +68,12 @@ export function Header() {
               {item.label}
             </NavLink>
           ))}
-          <Button variant="default" size="sm" className="bg-primary hover:bg-primary/90 rounded-full px-6">
+          <Button 
+            variant="default" 
+            size="sm" 
+            className="bg-primary hover:bg-primary/90 rounded-full px-6"
+            onClick={() => window.location.href = 'https://petabytz.com/contact-us'}
+          >
             Get Started
           </Button>
         </nav>
@@ -86,7 +93,12 @@ export function Header() {
                     {item.label}
                   </NavLink>
                 ))}
-                <Button className="w-full mt-4 rounded-full">Get Started</Button>
+                <Button 
+                  className="w-full mt-4 rounded-full"
+                  onClick={() => window.location.href = 'https://petabytz.com/contact-us'}
+                >
+                  Get Started
+                </Button>
               </div>
             </SheetContent>
           </Sheet>
