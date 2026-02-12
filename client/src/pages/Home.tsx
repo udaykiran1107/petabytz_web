@@ -196,10 +196,11 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div className="col-span-1 md:col-span-2 space-y-6">
               <div className="flex items-center gap-2 font-display font-bold text-2xl tracking-tighter">
-                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                  <span className="text-white">P</span>
-                </div>
-                PetaBytz
+                <img 
+                  src="/static/footer-logo.png" 
+                  alt="PetaBytz Logo" 
+                  className="h-10 w-auto"
+                />
               </div>
               <p className="text-gray-400 max-w-sm leading-relaxed">
                 Empowering businesses through innovative technology solutions. 
